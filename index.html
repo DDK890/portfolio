@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mark Brian D. Bautista | Portfolio</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0d6efd; 
+            --dark: #1e1e2f;
+            --light: #f8f9fa;
+        }
+        body { font-family: 'Segoe UI', sans-serif; background-color: var(--light); color: #333; scroll-behavior: smooth; }
+        
+        /* --- HERO SECTION --- */
+        .hero {
+            background: linear-gradient(rgba(30, 30, 47, 0.8), rgba(30, 30, 47, 0.7)), url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80'); 
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 180px 0;
+            text-align: center;
+        }
+        .hero h1 { font-weight: 700; font-size: 3.5rem; margin-bottom: 10px; }
+        .hero .subtitle { font-size: 1.5rem; color: #adb5bd; font-weight: 300; }
+        .hero-highlight { color: var(--primary); }
+        
+        /* --- GENERAL SECTION STYLING --- */
+        section { padding: 90px 0; }
+        .section-title { position: relative; margin-bottom: 60px; text-align: center; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
+        .section-title::after {
+            content: ""; width: 60px; height: 3px; background: var(--primary);
+            position: absolute; bottom: -15px; left: 50%; transform: translateX(-50%);
+        }
+        .fancy-header { color: #000080; font-weight: 800 !important; letter-spacing: 1px; }
+        .z-index-up { position: relative; z-index: 2; }
+
+        /* --- ABOUT SECTION (Tech Background) --- */
+        #about {
+            position: relative;
+            background: linear-gradient(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.55)), url('https://images.unsplash.com/photo-1518770660439-4636190af475?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* --- SERVICES SECTION --- */
+        #services {
+            background: linear-gradient(rgba(30, 30, 47, 0.85), rgba(30, 30, 47, 0.9)), url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+        }
+        .service-card { transition: transform 0.3s; border: none; background: white; height: 100%; }
+        .service-card:hover { transform: translateY(-10px); box-shadow: 0 10px 30px rgba(0,0,0,0.15); border-bottom: 4px solid var(--primary); }
+        .icon-box { width: 70px; height: 70px; background: rgba(13, 110, 253, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; color: var(--primary); }
+
+        /* --- EXPERIENCE SECTION (OIP.jpg Background) --- */
+        #experience {
+            position: relative;
+            background-image: url('OIP.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Parallax Effect */
+        }
+        /* Overlay to ensure text readability over OIP.jpg */
+        #experience::before {
+            content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255, 255, 255, 0.55); 
+            z-index: 1;
+        }
+
+        .resume-card { 
+            background-color: rgba(255, 255, 255, 0.85); 
+            backdrop-filter: blur(8px); 
+            padding: 1.5rem; 
+            border-radius: 10px; 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08); 
+            border-left: 5px solid var(--primary); 
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+        }
+        .resume-card:hover { transform: translateX(10px); background-color: rgba(255, 255, 255, 0.95); }
+        .resume-date { color: var(--primary); font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 5px; }
+        .progress { height: 8px; margin-bottom: 25px; background-color: #dbe2e8; }
+
+        /* --- PORTFOLIO SECTION --- */
+        .project-card-bg { 
+            height: 350px; 
+            border-radius: 15px; 
+            overflow: hidden; 
+            position: relative; 
+            background-size: cover; 
+            background-position: center; 
+            transition: transform 0.4s; 
+            cursor: pointer; 
+        }
+        .project-card-bg:hover { transform: scale(1.02); }
+        .project-overlay { 
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
+            background: linear-gradient(to top, rgba(0,0,0,0.9) 20%, rgba(0,0,0,0.2) 100%); 
+            display: flex; flex-direction: column; justify-content: flex-end; padding: 25px; 
+            transition: background 0.3s;
+        }
+        .project-card-bg:hover .project-overlay { background: linear-gradient(to top, rgba(13, 110, 253, 0.8) 10%, rgba(0,0,0,0.6) 100%); }
+
+        /* --- CONTACT SECTION (Handshake Background) --- */
+        #contact {
+            position: relative;
+            background-image: url('businesswoman-handshake-for-teamwork-of-business-merger-and-acquisition-successful-negotiate-hand-shake-two-business-woman-shake-hand-with-partner-to-celebration-partnership-and-business-deal-concept-free-photo.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        #contact::before {
+            content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(30, 30, 47, 0.4); 
+            z-index: 1;
+        }
+        .glass-card { 
+            background: rgba(255, 255, 255, 0.1) !important; 
+            backdrop-filter: blur(12px); 
+            border: 1px solid rgba(255, 255, 255, 0.2) !important; 
+        }
+        .contact-info-panel { background: rgba(13, 110, 253, 0.6) !important; }
+
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">MBDB<span class="text-primary">.</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#portfolio">Portfolio</a></li>
+                    <li class="nav-item"><a class="nav-link btn btn-primary px-4 ms-lg-3 text-white" href="#contact">Contact Me</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header id="home" class="hero">
+        <div class="container">
+            <h3>Hello, I'm</h3>
+            <h1>Mark Brian <span class="hero-highlight">Bautista</span></h1>
+            <p class="subtitle">IT Specialist | Web & Mobile Developer | Sales Professional</p>
+            <div class="mt-5">
+                <a href="#portfolio" class="btn btn-outline-light btn-lg px-5 me-3">View Work</a>
+                <a href="#contact" class="btn btn-primary btn-lg px-5">Hire Me</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="about">
+        <div class="container z-index-up">
+            <h2 class="section-title">About Me</h2>
+            <div class="row align-items-center bg-white bg-opacity-50 p-5 rounded-4 shadow-lg">
+                <div class="col-md-5 text-center mb-4 mb-md-0">
+                    <img src="1212.jpg" alt="Mark Brian Bautista" class="img-fluid rounded shadow-lg" style="max-height: 400px; object-fit: cover;">
+                </div>
+                <div class="col-md-7">
+                    <h3 class="fw-bold mb-3">Bridging Technology & Business</h3>
+                    <p class="lead text-muted">I am a dedicated <strong>IT Professional</strong> with over 6 years of proven experience in <strong>Sales and Distribution</strong>.</p>
+                    <p>Currently pursuing my Bachelor of Science in Information Technology at <em>Green Valley College Foundation Inc.</em>, I combine technical expertise in <strong>Web & Mobile Development</strong> with real-world business acumen. My background allows me to build systems that are not only technically sound but also optimized for business operations and sales growth.</p>
+                    <div class="row mt-4">
+                        <div class="col-sm-6">
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="fas fa-envelope text-primary me-2"></i> markbrian.dinsource@gmail.com</li>
+                                <li class="mb-2"><i class="fas fa-phone text-primary me-2"></i> 09508100440</li>
+                            </ul>
+                        </div>
+                        <div class="col-sm-6">
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="fas fa-map-marker-alt text-primary me-2"></i> Surallah, South Cotabato</li>
+                                <li class="mb-2"><i class="fas fa-graduation-cap text-primary me-2"></i> BS Info. Tech (In Progress)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services">
+        <div class="container">
+            <h2 class="section-title text-white">My Services</h2>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="card service-card p-4 text-center">
+                        <div class="icon-box"><i class="fas fa-laptop-code fa-2x"></i></div>
+                        <h5 class="card-title fw-bold text-dark">Web Applications</h5>
+                        <p class="card-text text-muted small">Full-stack web development using <strong>JavaScript, PHP, Laravel, HTML, and CSS</strong>. I build responsive business systems and e-commerce platforms.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card service-card p-4 text-center">
+                        <div class="icon-box"><i class="fas fa-mobile-alt fa-2x"></i></div>
+                        <h5 class="card-title fw-bold text-dark">Mobile Applications</h5>
+                        <p class="card-text text-muted small">Developing functional mobile apps using <strong>Java & Python</strong>. I create user-friendly mobile solutions designed to extend your business reach.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card service-card p-4 text-center">
+                        <div class="icon-box"><i class="fas fa-pen-nib fa-2x"></i></div>
+                        <h5 class="card-title fw-bold text-dark">Graphic Design</h5>
+                        <p class="card-text text-muted small">Creative visual solutions using <strong>Photoshop, Canva, and Figma</strong>. I design logos, marketing collaterals, and UI/UX prototypes.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card service-card p-4 text-center">
+                        <div class="icon-box"><i class="fas fa-chart-line fa-2x"></i></div>
+                        <h5 class="card-title fw-bold text-dark">Business Solutions</h5>
+                        <p class="card-text text-muted small">Leveraging 6+ years of <strong>Sales & Distribution</strong> experience to consult on system logic, sales workflows, and inventory optimization strategies.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience">
+        <div class="container z-index-up">
+            <h2 class="section-title">Experience & Education</h2>
+            <div class="row">
+                <div class="col-md-6 mb-4 mb-md-0">
+                    <h3 class="mb-5 fancy-header"><i class="fas fa-briefcase text-dark me-2"></i> Work History</h3>
+                    
+                    <div class="resume-card">
+                        <span class="resume-date">Oct 2015 - Nov 2017</span>
+                        <h4>Distributors Sales Personnel</h4>
+                        <p class="text-secondary mb-1">DSO Global Distribution, Koronadal City</p>
+                        <p class="small mb-0">Managed territory sales, handled client negotiations, and ensured product availability across distribution channels.</p>
+                    </div>
+
+                    <div class="resume-card">
+                        <span class="resume-date">Sept 2014 - Oct 2015</span>
+                        <h4>Distributors Sales Personnel</h4>
+                        <p class="text-secondary mb-1">Five Dragons Distribution, Koronadal City</p>
+                        <p class="small mb-0">Executed sales strategies and maintained relationships with key retail partners.</p>
+                    </div>
+
+                    <div class="resume-card">
+                        <span class="resume-date">Mar 2012 - Aug 2014</span>
+                        <h4>Medical Sales Representative</h4>
+                        <p class="text-secondary mb-1">Seiralab Incorporated, Koronadal City</p>
+                        <p class="small mb-0">Promoted pharmaceutical products to healthcare professionals and managed client accounts.</p>
+                    </div>
+
+                    <div class="resume-card">
+                        <span class="resume-date">Sept 2011 - Feb 2012</span>
+                        <h4>Layout Artist</h4>
+                        <p class="text-secondary mb-1">Campus Art, Koronadal City</p>
+                        <p class="small mb-0">Designed marketing materials and visual content using graphic design software.</p>
+                    </div>
+
+                    <div class="resume-card">
+                        <span class="resume-date">Apr 2011 - July 2011</span>
+                        <h4>Distributors Sales Personnel</h4>
+                        <p class="text-secondary mb-1">Nebraska Distributor, Koronadal City</p>
+                        <p class="small mb-0">Assisted in product distribution and field sales operations.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <h3 class="mb-5 fancy-header"><i class="fas fa-user-graduate text-dark me-2"></i> Education</h3>
+                    
+                    <div class="resume-card">
+                        <span class="resume-date">Primary Education</span>
+                        <h4>Purok Reyes Central Elementary School</h4>
+                        <p class="text-secondary mb-1">Banga, South Cotabato</p>
+                        <p class="small mb-0">Primary Education.</p>
+                    </div>
+
+                    <div class="resume-card">
+                        <span class="resume-date">Secondary Education</span>
+                        <h4>Banga National High School</h4>
+                        <p class="text-secondary mb-1">Banga, South Cotabato</p>
+                        <p class="small mb-0">Secondary Education.</p>
+                    </div>
+
+                    <div class="resume-card">
+                        <span class="resume-date">2009 - 2011</span>
+                        <h4>Diploma in Information Technology</h4>
+                        <p class="text-secondary mb-1">STI College Of Koronadal</p>
+                        <p class="small mb-0">Specialized in Computer Hardware Servicing and Basic Programming.</p>
+                    </div>
+
+                    <div class="resume-card">
+                        <span class="resume-date">Bootcamp Completion</span>
+                        <h4>JavaScript Developer Bootcamp</h4>
+                        <p class="text-secondary mb-1">Zuitt Coding Bootcamp</p>
+                        <p class="small mb-0">Specialized training in <strong>JavaScript</strong> for full-stack web development.</p>
+                    </div>
+
+                    <div class="resume-card">
+                        <span class="resume-date">2022 - Present</span>
+                        <h4>BS Information Technology</h4>
+                        <p class="text-secondary mb-1">Green Valley College Foundation Inc.</p>
+                        <p class="small mb-0">Focusing on System Development, Database Management, and Programming.</p>
+                    </div>
+
+                    <div class="mt-5">
+                        <h4 class="mb-4 fancy-header">Technical Proficiency</h4>
+                        
+                        <div class="card p-4 border-0 shadow-sm bg-white bg-opacity-75">
+                            <p class="small mb-1 fw-bold">JavaScript (Frontend & Backend) / PHP / Python</p>
+                            <div class="progress"><div class="progress-bar bg-primary" style="width: 90%"></div></div>
+                            
+                            <p class="small mb-1 fw-bold">Laravel & Filament V3</p>
+                            <div class="progress"><div class="progress-bar bg-primary" style="width: 90%"></div></div>
+                            
+                            <p class="small mb-1 fw-bold">Database (MySQL)</p>
+                            <div class="progress"><div class="progress-bar bg-primary" style="width: 80%"></div></div>
+
+                            <p class="small mb-1 fw-bold">Graphic Design (Photoshop/Figma)</p>
+                            <div class="progress"><div class="progress-bar bg-primary" style="width: 95%"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio" class="bg-dark text-white">
+        <div class="container">
+            <h2 class="section-title text-white">Featured Projects</h2>
+            <div class="row g-4">
+                
+                <div class="col-md-4">
+                    <div class="project-card-bg shadow-lg" style="background-image: url('POS.png');">
+                        <div class="project-overlay">
+                            <h4 class="fw-bold mb-1">POS & Inventory System</h4>
+                            <p class="small text-light opacity-75 mb-3">Custom GPO-IODMS Point-of-Sale with real-time cart and inventory logic.</p>
+                            <div>
+                                <span class="badge bg-primary">Laravel</span>
+                                <span class="badge bg-light text-dark">Filament V3</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="project-card-bg shadow-lg" style="background-image: url('banga-gasul-dashboard.png');">
+                        <div class="project-overlay">
+                            <h4 class="fw-bold mb-1">Banga Gasul Web App</h4>
+                            <p class="small text-light opacity-75 mb-3">Sales analytics dashboard and distribution management for local LPG center.</p>
+                            <div>
+                                <span class="badge bg-primary">PHP</span>
+                                <span class="badge bg-light text-dark">MySQL</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="project-card-bg shadow-lg" style="background-image: url('mobile app.jpg');">
+                        <div class="project-overlay">
+                            <h4 class="fw-bold mb-1">Mobile Ordering App</h4>
+                            <p class="small text-light opacity-75 mb-3">Android utility for doorstep LPG delivery with clean and fast UI.</p>
+                            <div>
+                                <span class="badge bg-primary">Android Studio</span>
+                                <span class="badge bg-light text-dark">UI/UX</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container z-index-up">
+            <h2 class="section-title text-white">Get In Touch</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="card border-0 shadow-lg overflow-hidden glass-card">
+                        <div class="row g-0">
+                            <div class="col-md-5 contact-info-panel text-white p-5 d-flex flex-column justify-content-center">
+                                <h3 class="fw-bold">Let's Close a Deal</h3>
+                                <p class="mt-3">I am ready to bring my unique blend of sales experience and technical IT skills to your next big project.</p>
+                                <div class="mt-4">
+                                    <p class="mb-2"><i class="fas fa-envelope me-2"></i> markbrian.dinsource@gmail.com</p>
+                                    <p class="mb-2"><i class="fas fa-phone me-2"></i> 09508100440</p>
+                                    <p class="mb-0"><i class="fas fa-map-marker-alt me-2"></i> Surallah, South Cotabato</p>
+                                </div>
+                            </div>
+                            <div class="col-md-7 p-5 bg-white bg-opacity-75">
+                                <form>
+                                    <div class="mb-3">
+                                        <label class="form-label small text-muted fw-bold">Full Name</label>
+                                        <input type="text" class="form-control border-0 bg-light shadow-sm" placeholder="Your Name">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label small text-muted fw-bold">Email Address</label>
+                                        <input type="email" class="form-control border-0 bg-light shadow-sm" placeholder="email@example.com">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label small text-muted fw-bold">Message</label>
+                                        <textarea class="form-control border-0 bg-light shadow-sm" rows="4" placeholder="How can I help you?"></textarea>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary w-100 py-3 fw-bold shadow">Send Message</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="text-center py-4 bg-dark text-secondary small">
+        <div class="container">
+            <p class="mb-0">&copy; 2026 Mark Brian D. Bautista. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
